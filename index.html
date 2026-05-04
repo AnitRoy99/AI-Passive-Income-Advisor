@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Passive Income Advisor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for context/settings -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">✨</div>
+                <h1>IncomeAI</h1>
+            </div>
+            
+            <div class="api-settings">
+                <h3>⚙️ Settings</h3>
+                <div class="input-group">
+                    <label>Gemini API Key</label>
+                    <input type="password" id="api-key-input" placeholder="Enter your Gemini API key...">
+                    <small class="helper-text">Get a free key from Google AI Studio</small>
+                </div>
+            </div>
+
+            <div class="financial-context">
+                <h3>Financial Context</h3>
+                <p class="subtitle">Set your parameters</p>
+                
+                <div class="input-group">
+                    <label>Initial Capital ($)</label>
+                    <input type="number" id="capital-input" placeholder="e.g., 5000">
+                </div>
+                
+                <div class="input-group">
+                    <label>Monthly Contribution ($)</label>
+                    <input type="number" id="contribution-input" placeholder="e.g., 500">
+                </div>
+
+                <div class="input-group">
+                    <label>Time Horizon (Years): <span id="horizon-val">5</span></label>
+                    <input type="range" id="horizon-input" min="1" max="30" value="5">
+                </div>
+
+                <div class="input-group">
+                    <label>Expected Return (%): <span id="return-val">7</span></label>
+                    <input type="range" id="return-input" min="1" max="20" value="7">
+                </div>
+                
+                <div class="input-group">
+                    <label>Risk Tolerance</label>
+                    <select id="risk-input">
+                        <option value="low">Low (Conservative)</option>
+                        <option value="medium" selected>Medium (Balanced)</option>
+                        <option value="high">High (Aggressive)</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Navigation Bar -->
+            <nav class="top-nav">
+                <button class="nav-tab active" data-target="dashboard-view">📊 Dashboard</button>
+                <button class="nav-tab" data-target="chat-view">💬 AI Advisor</button>
+                <button class="nav-tab" data-target="market-view">📈 Market Trends</button>
+            </nav>
+
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view-section active">
+                <header class="view-header">
+                    <h2>Financial Dashboard</h2>
+                    <p>Your passive income overview based on current parameters.</p>
+                </header>
+                
+                <div class="dashboard-grid">
+                    <div class="metric-card">
+                        <div class="card-icon">💵</div>
+                        <div class="card-info">
+                            <h4>Est. Monthly Income</h4>
+                            <div class="value highlight" id="dash-monthly-income">$0</div>
+                            <small>By end of horizon</small>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon">🏦</div>
+                        <div class="card-info">
+                            <h4>Projected Portfolio</h4>
+                            <div class="value" id="dash-total-portfolio">$0</div>
+                            <small>Total accrued value</small>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon">⚖️</div>
+                        <div class="card-info">
+                            <h4>Risk Profile</h4>
+                            <div class="value risk-badge medium" id="dash-risk-badge">Medium</div>
+                            <small>Targeting 7% Return</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="chart-section panel-glass">
+                        <h3>Growth Projection</h3>
+                        <div class="visual-chart-placeholder">
+                            <div class="chart-bars" id="css-chart-bars">
+                                <!-- Bars will be generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="strategies-section panel-glass">
+                        <h3>Recommended Strategies</h3>
+                        <div class="strategy-grid">
+                            <div class="strategy-item" data-prompt="How do I start with Dividend ETFs?">
+                                <h5>Dividend ETFs</h5>
+                                <p>Broad market exposure with regular payouts.</p>
+                            </div>
+                            <div class="strategy-item" data-prompt="What are the best REITs right now?">
+                                <h5>REITs</h5>
+                                <p>Real estate income without property management.</p>
+                            </div>
+                            <div class="strategy-item" data-prompt="Explain High-Yield Savings Accounts (HYSA)">
+                                <h5>HYSA & CDs</h5>
+                                <p>Zero risk, steady guaranteed interest.</p>
+                            </div>
+                            <div class="strategy-item" data-prompt="How does crypto staking for passive income work?">
+                                <h5>Crypto Staking</h5>
+                                <p>Higher risk/reward via digital asset locking.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Advisor View -->
+            <div id="chat-view" class="view-section chat-container" style="display: none;">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h2>AI Passive Income Advisor</h2>
+                    <span class="status"><span class="status-dot"></span> Powered by Gemini</span>
+                </div>
+                <button id="clear-chat-btn" class="icon-btn" title="Clear Chat">🗑️</button>
+            </header>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will appear here -->
+            </div>
+
+            <div class="chat-bottom-area">
+                <div class="quick-replies" id="quick-replies">
+                    <button class="chip">What are Dividend ETFs?</button>
+                    <button class="chip">Explain REITs to me</button>
+                    <button class="chip">Low risk passive income</button>
+                    <button class="chip">High yield crypto staking</button>
+                </div>
+                
+                <div class="chat-input-area">
+                    <form id="chat-form">
+                        <input type="text" id="user-input" placeholder="Ask about passive income strategies..." autocomplete="off" required>
+                        <button type="submit" id="send-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            </div> <!-- End Chat View -->
+
+            <!-- Market Trends View -->
+            <div id="market-view" class="view-section" style="display: none;">
+                <div class="placeholder-content panel-glass">
+                    <div class="icon-large">📈</div>
+                    <h2>Market Trends & Data</h2>
+                    <p>Live market integrations coming soon. This section will feature real-time yields for bonds, dividend aristocrats, and interest rates.</p>
+                    <button class="action-btn" onclick="document.querySelector('[data-target=\'chat-view\']').click()">Ask AI About Markets</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
